@@ -1,0 +1,589 @@
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work From Home Opportunity | Ghar Baithe Daily Income Karein</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldBrand: '#059669',
+                        emeraldLight: '#10B981',
+                        telegramBlue: '#229ED9',
+                        telegramDark: '#1A82B5',
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 2s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(34, 158, 217, 0.45), 0 0 30px rgba(34, 158, 217, 0.2)' },
+                            '50%': { boxShadow: '0 0 25px rgba(34, 158, 217, 0.8), 0 0 40px rgba(34, 158, 217, 0.35)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-3px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle clean dot pattern */
+        .bg-dot-pattern {
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* Smooth FAQ accordion transition */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 220px;
+            padding-top: 0.75rem;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        /* Custom Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #D1FAE5;
+            height: 0.5rem;
+            border-radius: 9999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #059669;
+            height: 1.25rem;
+            width: 1.25rem;
+            border-radius: 9999px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.45);
+        }
+        input[type="range"]::-moz-range-track {
+            background: #D1FAE5;
+            height: 0.5rem;
+            border-radius: 9999px;
+        }
+        input[type="range"]::-moz-range-thumb {
+            background-color: #059669;
+            height: 1.25rem;
+            width: 1.25rem;
+            border-radius: 9999px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.45);
+        }
+    </style>
+</head>
+<body class="bg-slate-200 text-slate-900 antialiased selection:bg-emerald-600 selection:text-white flex justify-center min-h-screen">
+
+    <!-- =====================================================================
+         MOBILE APP CONTAINER (Max-width 28rem / max-w-md centered on desktop)
+         ===================================================================== -->
+    <div class="w-full max-w-md bg-slate-50 bg-dot-pattern min-h-screen relative shadow-2xl border-x border-slate-200 pb-28 overflow-x-hidden">
+        
+        <!-- Top Live Trust / Seats Counter Bar -->
+        <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 text-white px-4 py-2.5 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                </span>
+                <span class="font-bold text-emerald-300 tracking-wide">🔥 Limited Seats Open Today • Free Registration</span>
+            </div>
+            <div class="bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 font-bold px-2 py-0.5 rounded text-[11px]">
+                <span id="seatsLeftCount">14</span> Left
+            </div>
+        </div>
+
+        <!-- =================================================================
+             1. HERO SECTION & CIRCULAR BRAND LOGO
+             ================================================================= -->
+        <header class="bg-gradient-to-b from-white via-emerald-50/70 to-slate-50 px-5 pt-6 pb-8 text-center relative border-b border-slate-200/80">
+            
+            <!-- Dedicated Brand Logo Slot (Replace "logo.png" with your logo file) -->
+            <div class="relative inline-block mb-4">
+                <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-emerald-600 via-teal-500 to-telegramBlue mx-auto shadow-lg relative overflow-hidden">
+                    <img 
+                        id="brandLogo"
+                        src="logo.png" 
+                        alt="Official Work From Home Logo" 
+                        onerror="this.src='https://placehold.co/200x200/059669/FFFFFF?text=WFH+HUB'"
+                        class="w-full h-full object-cover rounded-full border-2 border-white bg-white"
+                    >
+                </div>
+                <!-- Verified Badge -->
+                <div class="absolute bottom-0.5 right-0.5 bg-emerald-600 text-white w-6 h-6 rounded-full flex items-center justify-center border-2 border-white shadow-sm" title="Verified Work From Home Portal">
+                    <i class="fa-solid fa-check text-[10px]"></i>
+                </div>
+            </div>
+
+            <!-- Trust Tag -->
+            <div class="mb-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide uppercase">
+                    <i class="fa-solid fa-shield-check"></i> Trusted Digital Work India
+                </span>
+            </div>
+
+            <!-- Main Bold Headline (Roman Hinglish) -->
+            <h1 class="text-2xl sm:text-[27px] font-extrabold leading-tight text-slate-900 mt-2 mb-3">
+                Ghar Baithe Smartphone Se <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">Daily Income</span> Shuru Karein 💰
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-slate-600 text-sm leading-relaxed mb-5 px-1">
+                Students, Housewives aur Job Seekers ke liye best <span class="font-bold text-slate-800">Part-Time / Full-Time</span> Work From Home opportunity. Bina kisi experience ke <span class="text-emerald-700 font-bold">Free Training</span> ke saath aaj hi kaam shuru karein!
+            </p>
+
+            <!-- Key Benefit Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+                <span class="inline-flex items-center gap-1.5 bg-white border border-emerald-200 text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-xs">
+                    <i class="fa-solid fa-circle-check text-emerald-600"></i> Zero Investment
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-white border border-emerald-200 text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-xs">
+                    <i class="fa-solid fa-clock text-emerald-600"></i> Flexible 2-3 Hours
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-white border border-emerald-200 text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-xs">
+                    <i class="fa-solid fa-indian-rupee-sign text-emerald-600"></i> Daily/Weekly UPI Payouts
+                </span>
+            </div>
+
+            <!-- Primary Glowing Telegram CTA Button -->
+            <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener noreferrer" 
+               class="telegram-cta-btn animate-pulse-glow group w-full flex items-center justify-center gap-3 bg-gradient-to-r from-[#229ED9] to-[#1A82B5] hover:from-[#26a8e6] hover:to-[#1e90c9] text-white font-extrabold text-base py-4 px-6 rounded-2xl shadow-xl transition-all duration-200 active:scale-[0.98]">
+                <i class="fa-brands fa-telegram text-2xl animate-float"></i>
+                <span>Join Official Telegram Channel</span>
+                <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+            </a>
+
+            <!-- Micro Sub-CTA Note -->
+            <p class="mt-3 text-xs text-slate-500 font-medium">
+                <i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Instant access to free starter training video inside Telegram
+            </p>
+        </header>
+
+        <!-- =================================================================
+             2. INTERACTIVE EARNINGS & TIME ESTIMATOR
+             ================================================================= -->
+        <section class="px-5 -mt-4 mb-8 relative z-10">
+            <div class="bg-white border-2 border-emerald-500/25 rounded-2xl p-5 shadow-md">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+                        Income Calculator
+                    </span>
+                    <span class="text-xs font-semibold text-slate-500">100% Mobile Work</span>
+                </div>
+                <h2 class="text-base font-extrabold text-slate-900 mb-3">
+                    Apni Daily Working Hours Select Karein:
+                </h2>
+
+                <!-- Slider Control -->
+                <div class="mb-4">
+                    <div class="flex items-center justify-between text-sm font-bold mb-2">
+                        <span class="text-slate-600">Daily Time:</span>
+                        <span class="text-emerald-700 bg-emerald-100 px-3 py-0.5 rounded-full">
+                            <span id="hoursDisplay">3</span> Hours / Day
+                        </span>
+                    </div>
+                    <input 
+                        type="range" 
+                        id="hoursSlider" 
+                        min="1" 
+                        max="6" 
+                        value="3" 
+                        step="1" 
+                        class="w-full"
+                        aria-label="Select daily working hours"
+                    >
+                    <div class="flex justify-between text-[10px] text-slate-400 font-semibold mt-1">
+                        <span>1 Hr</span>
+                        <span>2 Hrs</span>
+                        <span>3 Hrs</span>
+                        <span>4 Hrs</span>
+                        <span>5 Hrs</span>
+                        <span>6 Hrs</span>
+                    </div>
+                </div>
+
+                <!-- Estimated Output Cards -->
+                <div class="grid grid-cols-2 gap-3 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+                    <div class="text-center border-r border-slate-200 pr-2">
+                        <div class="text-[11px] font-semibold text-slate-500">Weekly Potential</div>
+                        <div id="weeklyEarning" class="text-lg font-extrabold text-slate-900 mt-0.5">₹5,250 - ₹8,400</div>
+                    </div>
+                    <div class="text-center pl-1">
+                        <div class="text-[11px] font-semibold text-emerald-700">Monthly Potential</div>
+                        <div id="monthlyEarning" class="text-lg font-extrabold text-emerald-600 mt-0.5">₹22,500 - ₹36,000</div>
+                    </div>
+                </div>
+
+                <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener noreferrer"
+                   class="telegram-cta-btn mt-4 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors">
+                    <i class="fa-brands fa-telegram text-base"></i>
+                    <span>Apply Now on Telegram</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. "KAISE KAAM KAREIN?" (3 SIMPLE STEPS)
+             ================================================================= -->
+        <section class="px-5 mb-8">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+                    Easy 3-Step Guide
+                </span>
+                <h2 class="text-lg font-extrabold text-slate-900 mt-2 mb-4">
+                    Kaise Kaam Karein? (3 Simple Steps)
+                </h2>
+
+                <div class="space-y-4 relative before:content-[''] before:absolute before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-emerald-100">
+                    <!-- Step 1 -->
+                    <div class="relative flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-telegramBlue text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10 shadow">
+                            1
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm">Telegram Join Karein</h3>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                                Neeche diye gaye button par click karke hamare official Telegram channel se free me jud jayein.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10 shadow">
+                            2
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm">Free Training Video Dekhein</h3>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                                Channel me pinned step-by-step training video dekhein jisme poora mobile work process samjhaya gaya hai.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-teal-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 z-10 shadow">
+                            3
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm">Kaam Shuru Karke UPI Payout Lein</h3>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                                Daily tasks complete karein aur apni earning seedha GPay, PhonePe, Paytm ya Bank UPI me payein.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. WHO CAN APPLY GRID
+             ================================================================= -->
+        <section class="px-5 mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="w-1.5 h-5 bg-emerald-600 rounded-full inline-block"></span>
+                    Kaun-Kaun Apply Kar Sakta Hai?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Card 1: Students -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2.5">
+                        <i class="fa-solid fa-user-graduate text-base"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">Students</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                        College ke baad 2 ghante kaam karke apni pocket money aur fees khud nikalein.
+                    </p>
+                </div>
+
+                <!-- Card 2: Housewives -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-2.5">
+                        <i class="fa-solid fa-house-user text-base"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">Housewives</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                        Ghar ke kaam ke saath free time me smartphone se self-dependent banein.
+                    </p>
+                </div>
+
+                <!-- Card 3: Job Seekers -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-2.5">
+                        <i class="fa-solid fa-magnifying-glass-dollar text-base"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">Job Seekers</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                        Bina kisi degree ya prior experience ke digital skills seekh kar earning start karein.
+                    </p>
+                </div>
+
+                <!-- Card 4: Working Professionals -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-2.5">
+                        <i class="fa-solid fa-briefcase text-base"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">Working Professionals</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                        Apni current job ke saath ek extra side-income source banayein.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. REAL INDIAN SUCCESS STORIES / TESTIMONIALS
+             ================================================================= -->
+        <section class="px-5 mb-8">
+            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2 mb-4">
+                <span class="w-1.5 h-5 bg-emerald-600 rounded-full inline-block"></span>
+                Real Members Success Stories
+            </h2>
+
+            <div class="space-y-3">
+                <!-- Testimonial 1 -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center">
+                                AS
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-900">Anjali Sharma</div>
+                                <div class="text-[10px] text-slate-500">Housewife • Jaipur, Rajasthan</div>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-check-circle"></i> ₹27,400 UPI Payout
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        "Main ek housewife hoon aur mujhe pehle online work par doubt tha. Lekin Telegram par free training video dekhne ke baad maine start kiya aur pichle mahine ₹27,400 seedha UPI me receive kiye! 🙏"
+                    </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-teal-100 text-teal-700 font-bold text-xs flex items-center justify-center">
+                                RK
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-900">Rahul Kumar</div>
+                                <div class="text-[10px] text-slate-500">B.Com Student • Patna, Bihar</div>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-check-circle"></i> ₹19,200 UPI Payout
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        "College ke baad sirf 2-3 ghante mobile par kaam karke main apni fees aur kharcha khud nikal raha hoon. Step-by-step guidance bahut hi simple aur genuine hai. 💯"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. INTERACTIVE FAQ ACCORDION
+             ================================================================= -->
+        <section class="px-5 mb-8">
+            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2 mb-4">
+                <span class="w-1.5 h-5 bg-emerald-600 rounded-full inline-block"></span>
+                Aksar Puche Jane Wale Sawal (FAQs)
+            </h2>
+
+            <div class="space-y-2.5" id="faqContainer">
+                <!-- FAQ 1 -->
+                <div class="faq-item active bg-white border border-slate-200 rounded-2xl p-4 shadow-sm cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-900">1. Is there any registration fee?</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon text-xs text-slate-400 transition-transform duration-200"></i>
+                    </div>
+                    <div class="faq-answer text-xs text-slate-600 leading-relaxed">
+                        Bilkul nahi! Hamara Telegram channel join karna aur starter training video dekhna 100% FREE hai. Aap bina kisi registration fee ke saari details samajh sakte hain.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-2xl p-4 shadow-sm cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-900">2. Mobile se kaam ho jayega?</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon text-xs text-slate-400 transition-transform duration-200"></i>
+                    </div>
+                    <div class="faq-answer text-xs text-slate-600 leading-relaxed">
+                        Haan ji! Is kaam ke liye laptop ya computer ki koi zaroorat nahi hai. Aapke paas sirf ek Android ya iPhone aur normal internet connection hona chahiye.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-2xl p-4 shadow-sm cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-900">3. Payment kaise milega?</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon text-xs text-slate-400 transition-transform duration-200"></i>
+                    </div>
+                    <div class="faq-answer text-xs text-slate-600 leading-relaxed">
+                        Aapki earning directly aapke Bank Account ya UPI (Google Pay, PhonePe, Paytm) me daily ya weekly basis par transfer kar di jati hai.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             7. FINAL CONVERSION CARD
+             ================================================================= -->
+        <section class="px-5 mb-6">
+            <div class="bg-gradient-to-br from-emerald-900 via-slate-900 to-emerald-950 text-white rounded-2xl p-5 text-center shadow-lg">
+                <div class="w-12 h-12 rounded-full bg-telegramBlue text-white flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <i class="fa-brands fa-telegram text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-extrabold mb-1">Aaj Hi Apni Seat Reserve Karein! ⏳</h3>
+                <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                    Free training batch me sirf kuch hi seats bachi hain. Abhi Telegram channel join karke details check karein.
+                </p>
+                <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener noreferrer"
+                   class="telegram-cta-btn w-full py-3.5 px-5 rounded-xl bg-telegramBlue hover:bg-telegramDark text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95">
+                    <i class="fa-brands fa-telegram text-lg"></i>
+                    <span>Apply Now on Telegram</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             8. DISCLAIMER & FOOTER
+             ================================================================= -->
+        <footer class="px-5 pt-4 pb-6 border-t border-slate-200 text-center">
+            <p class="text-[10px] text-slate-500 leading-relaxed mb-2">
+                <strong>Disclaimer:</strong> Income depends on individual effort, daily consistency, and proper execution of training steps. This is a genuine skill-based digital work opportunity and not a get-rich-quick scheme.
+            </p>
+            <div class="text-[11px] text-slate-500 font-semibold">
+                © 2026 Digital Work India • Work From Home Portal
+            </div>
+        </footer>
+
+        <!-- =================================================================
+             9. STICKY BOTTOM TELEGRAM CTA BAR
+             ================================================================= -->
+        <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 z-50 shadow-[0_-8px_25px_rgba(15,23,42,0.1)]">
+            <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener noreferrer"
+               class="telegram-cta-btn w-full flex items-center justify-between bg-gradient-to-r from-[#229ED9] to-[#1778a8] text-white px-4 py-3 rounded-xl shadow-md active:scale-[0.98] transition-transform">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 w-9 h-9 rounded-lg flex items-center justify-center">
+                        <i class="fa-brands fa-telegram text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-xs font-extrabold tracking-wide uppercase">Join Official Telegram</div>
+                        <div class="text-[10px] text-sky-100">Zero Investment • Daily UPI Payouts</div>
+                    </div>
+                </div>
+                <span class="bg-white text-telegramDark text-xs font-extrabold px-3 py-1.5 rounded-lg shadow-sm">
+                    APPLY NOW
+                </span>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- =====================================================================
+         CUSTOMIZATION & INTERACTIVE SCRIPT
+         ===================================================================== -->
+    <script>
+        /**
+         * EASY CONFIGURATION:
+         * Apna Telegram Channel ya Profile link yahan ek jagah change karein,
+         * ye automatic pure page ke sabhi Telegram buttons me update ho jayega!
+         */
+        const TELEGRAM_LINK = "https://t.me/YOUR_TELEGRAM_USERNAME";
+
+        // Toggle FAQ Accordion
+        function toggleFaq(selectedItem) {
+            const allItems = document.querySelectorAll(".faq-item");
+            allItems.forEach((item) => {
+                if (item !== selectedItem) {
+                    item.classList.remove("active");
+                }
+            });
+            selectedItem.classList.toggle("active");
+        }
+
+        // Interactive Earnings & Time Estimator Logic
+        function updateEarningsEstimate(hours) {
+            const minDailyPerHour = 250;
+            const maxDailyPerHour = 400;
+
+            const weeklyMin = hours * minDailyPerHour * 7;
+            const weeklyMax = hours * maxDailyPerHour * 7;
+
+            const monthlyMin = hours * minDailyPerHour * 30;
+            const monthlyMax = hours * maxDailyPerHour * 30;
+
+            document.getElementById("hoursDisplay").textContent = hours;
+            document.getElementById("weeklyEarning").textContent =
+                `₹${weeklyMin.toLocaleString("en-IN")} - ₹${weeklyMax.toLocaleString("en-IN")}`;
+            document.getElementById("monthlyEarning").textContent =
+                `₹${monthlyMin.toLocaleString("en-IN")} - ₹${monthlyMax.toLocaleString("en-IN")}`;
+        }
+
+        // Initialize links and interactive widgets on page load
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                // Apply Telegram link to all CTA buttons
+                const ctaButtons = document.querySelectorAll(".telegram-cta-btn");
+                ctaButtons.forEach((btn) => {
+                    btn.setAttribute("href", TELEGRAM_LINK);
+                });
+
+                // Hook up range slider
+                const slider = document.getElementById("hoursSlider");
+                if (slider) {
+                    updateEarningsEstimate(parseInt(slider.value, 10));
+                    slider.addEventListener("input", (e) => {
+                        updateEarningsEstimate(parseInt(e.target.value, 10));
+                    });
+                }
+            } catch (error) {
+                console.error("Error initializing page widgets:", error);
+            }
+        });
+    </script>
+</body>
+</html>
